@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+    workflow_dispatch:
 
 jobs:
   build:
@@ -34,4 +35,4 @@ jobs:
         with:
           name: pyqt_app_compiled-${{ github.ref_name }}
           path: build/app.exe
-        include-hidden-files: true
+          include-hidden-files: true
