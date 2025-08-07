@@ -27,8 +27,13 @@ jobs:
           pip install -r requirements.txt
 
       - name: Compile with Nuitka
-        run: |
-          python -m nuitka --onefile --enable-plugin=pyqt5 --windows-console-mode=disable --include-qt-plugins=audio --output-dir=build --output-filename=app --no-interactive main.py
+        uses: Nuitka/Nuitka-Action@main
+        with:
+          nuitka-version: main
+          script-name: main.py
+          mode: onefile
+          options: |
+            --enable-plugin=pyqt5 --windows-console-mode=disable --include-qt-plugins=audio --output-dir=build --output-filename=app
 
       - name: Upload Nuitka artifact
         uses: actions/upload-artifact@v4
