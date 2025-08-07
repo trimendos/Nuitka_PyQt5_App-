@@ -28,7 +28,7 @@ jobs:
 
       - name: Compile with Nuitka
         run: |
-          python -m nuitka --onefile --enable-plugin=pyqt5 --windows-console-mode=disable --include-qt-plugins=audio --output-dir=build --output-filename=app main.py
+          python -m nuitka --onefile --enable-plugin=pyqt5 --windows-console-mode=disable --include-qt-plugins=audio --output-dir=build --output-filename=app --no-interactive main.py
 
       - name: Upload Nuitka artifact
         uses: actions/upload-artifact@v4
