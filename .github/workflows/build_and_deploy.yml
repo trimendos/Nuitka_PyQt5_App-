@@ -32,9 +32,11 @@ jobs:
           nuitka-version: main
           script-name: main.py
           mode: onefile
-          options: |
-            --enable-plugin=pyqt5 --windows-console-mode=disable --include-qt-plugins=audio --output-dir=build --output-filename=app
-
+          enable-plugins: pyqt5
+          windows-console-mode: disable
+          include-qt-plugins: audio
+          output-dir: build
+          output-file: app
       - name: Upload Nuitka artifact
         uses: actions/upload-artifact@v4
         with:
